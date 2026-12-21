@@ -5,6 +5,7 @@ on:
     tags:
       - 'dsh-context-rollover-v*'
       - 'dsh-client-continue-v*'
+      - 'dsh-context-index-v*'
   workflow_dispatch:
     inputs:
       package:
@@ -14,6 +15,7 @@ on:
         options:
           - '@chlrc/dsh-context-rollover'
           - '@chlrc/dsh-client-continue'
+          - '@chlrc/dsh-context-index'
       version:
         description: Exact package.json version to publish
         type: string

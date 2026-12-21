@@ -1,0 +1,29 @@
+{
+  "name": "@chlrc/dsh-context-index",
+  "version": "0.1.1",
+  "description": "Budgeted SDK declarations and on-demand tool discovery for DeepSeek Harness PTC.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/KiritoKing/dsh-plugins.git", "directory": "packages/dsh-context-index" },
+  "homepage": "https://github.com/KiritoKing/dsh-plugins/tree/main/packages/dsh-context-index#readme",
+  "bugs": { "url": "https://github.com/KiritoKing/dsh-plugins/issues" },
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.mjs" },
+    "./core": "./core.mjs",
+    "./responses": "./responses.mjs",
+    "./verify-delivery": "./verify-delivery.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.mjs", "index.d.ts", "core.mjs", "responses.mjs", "verify-delivery.mjs", "responses-model.fragment.json", "LICENSE", "README.md"],
+  "publishConfig": { "access": "public" },
+  "peerDependencies": { "@deepseek-ai/dsh-tools": ">=0.2.3-alpha.4 <0.4.0-0", "@deepseek-ai/dsh-tool-registry-ptc": ">=0.2.3-alpha.4 <0.4.0-0" },
+  "scripts": {
+    "typecheck": "tsc --noEmit --strict --target es2022 --module nodenext --types node index.d.ts",
+    "test": "node --test test/core.test.mjs",
+    "build": "node --check index.mjs && node --check core.mjs && node --check responses.mjs && node --check verify-delivery.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "ptc", "tool-discovery"]
+}

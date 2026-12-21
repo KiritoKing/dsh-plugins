@@ -1,7 +1,7 @@
 /** Resolve only allowlisted release tags or a default-branch manual request. */
 import assert from 'node:assert/strict'
 
-const packages = ['dsh-context-rollover', 'dsh-client-continue']
+const packages = ['dsh-context-rollover', 'dsh-client-continue', 'dsh-context-index']
 const versionPattern = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|[\dA-Za-z-]*[A-Za-z-][\dA-Za-z-]*)(?:\.(?:0|[1-9]\d*|[\dA-Za-z-]*[A-Za-z-][\dA-Za-z-]*))*)?$/
 
 /** @returns The package, exact version and npm distribution tag to publish. */

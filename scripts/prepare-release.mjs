@@ -14,7 +14,7 @@ const sha = git('rev-parse', 'HEAD')
 assert.equal(sha, process.env.GITHUB_SHA, 'Checkout must match the triggered revision')
 git('fetch', '--no-tags', 'origin', `refs/heads/${defaultBranch}:refs/remotes/origin/${defaultBranch}`)
 git('merge-base', '--is-ancestor', sha, `refs/remotes/origin/${defaultBranch}`)
-const manifests = Object.fromEntries(['dsh-context-rollover', 'dsh-client-continue'].map((name) => {
+const manifests = Object.fromEntries(['dsh-context-rollover', 'dsh-client-continue', 'dsh-context-index'].map((name) => {
   const manifest = JSON.parse(readFileSync(new URL(`../packages/${name}/package.json`, import.meta.url), 'utf8'))
   return [manifest.name, manifest]
 }))

@@ -19,7 +19,7 @@ function fixture() {
   for (const file of ['prepare-release.mjs', 'release-request.mjs']) {
     copyFileSync(new URL(file, import.meta.url), join(root, 'scripts', file))
   }
-  for (const [name, version] of [['dsh-context-rollover', '0.2.3'], ['dsh-client-continue', '0.1.0']]) {
+  for (const [name, version] of [['dsh-context-rollover', '0.2.3'], ['dsh-client-continue', '0.1.0'], ['dsh-context-index', '0.1.1']]) {
     mkdirSync(join(root, 'packages', name), { recursive: true })
     writeFileSync(join(root, 'packages', name, 'package.json'), JSON.stringify({ name: `@chlrc/${name}`, version }))
   }
@@ -46,6 +46,14 @@ test('tag on default-branch history emits only validated outputs', () => {
   const result = repo.run()
   assert.equal(result.status, 0, result.stderr)
   assert.equal(readFileSync(repo.output, 'utf8'), `package=@chlrc/dsh-context-rollover\nversion=0.2.3\ndist-tag=latest\nsha=${repo.sha}\n`)
+})
+test('context index tag on default-branch history emits its own package outputs', () => {
+  const repo = fixture()
+  repo.git('tag', 'dsh-context-index-v0.1.1')
+  repo.git('checkout', '--detach', repo.sha)
+  const result = repo.run({ GITHUB_REF: 'refs/tags/dsh-context-index-v0.1.1' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(readFileSync(repo.output, 'utf8'), `package=@chlrc/dsh-context-index\nversion=0.1.1\ndist-tag=latest\nsha=${repo.sha}\n`)
 })
 test('unmerged tag fails ancestry check without publishing outputs', () => {
   const repo = fixture()

@@ -47,6 +47,8 @@ importers:
 
   packages/dsh-client-continue: {}
 
+  packages/dsh-context-index: {}
+
   packages/dsh-context-rollover: {}
 
 packages:

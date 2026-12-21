@@ -5,6 +5,7 @@ import { resolveReleaseRequest } from './release-request.mjs'
 const manifests = {
   '@chlrc/dsh-context-rollover': { name: '@chlrc/dsh-context-rollover', version: '0.2.3' },
   '@chlrc/dsh-client-continue': { name: '@chlrc/dsh-client-continue', version: '0.1.0' },
+  '@chlrc/dsh-context-index': { name: '@chlrc/dsh-context-index', version: '0.1.1' },
 }
 const request = (overrides = {}) => resolveReleaseRequest({
   eventName: 'push', ref: 'refs/tags/dsh-context-rollover-v0.2.3', defaultBranch: 'main', manifests, ...overrides,
@@ -15,6 +16,17 @@ test('stable package tag resolves to latest', () => {
 })
 test('second package has an independent release tag', () => {
   assert.equal(request({ ref: 'refs/tags/dsh-client-continue-v0.1.0' }).package, '@chlrc/dsh-client-continue')
+})
+test('context index accepts its own release tag and manual dispatch only at its committed version', () => {
+  const expected = { package: '@chlrc/dsh-context-index', version: '0.1.1', distTag: 'latest' }
+  assert.deepEqual(request({ ref: 'refs/tags/dsh-context-index-v0.1.1' }), expected)
+  assert.deepEqual(request({ eventName: 'workflow_dispatch', ref: 'refs/heads/main', inputs: {
+    package: expected.package, version: expected.version,
+  } }), expected)
+  assert.throws(() => request({ ref: 'refs/tags/dsh-context-index-v0.1.2' }))
+  assert.throws(() => request({ eventName: 'workflow_dispatch', ref: 'refs/heads/main', inputs: {
+    package: expected.package, version: '0.1.2',
+  } }))
 })
 test('prerelease tag resolves to next without promoting latest', () => {
   assert.equal(request({ ref: 'refs/tags/dsh-client-continue-v0.2.0-rc.1', manifests: {

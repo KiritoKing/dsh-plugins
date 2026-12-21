@@ -10,6 +10,7 @@ const baselineSha = '639ed015397290b3745d163aafe02ffee4aa3f84'
 const packages = [
   { name: '@chlrc/dsh-context-rollover', dir: join(root, 'packages/dsh-context-rollover') },
   { name: '@chlrc/dsh-client-continue', dir: join(root, 'packages/dsh-client-continue') },
+  { name: '@chlrc/dsh-context-index', dir: join(root, 'packages/dsh-context-index') },
 ]
 const args = process.argv.slice(2)
 const modes = new Set(['--scan', '--typecheck', '--test', '--build', '--audit', '--pack'])

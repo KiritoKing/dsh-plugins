@@ -5,13 +5,14 @@ Personal MIT-licensed plugins maintained in [KiritoKing/dsh-plugins](https://git
 | Package | Purpose | Documentation |
 | --- | --- | --- |
 | `@chlrc/dsh-context-rollover` | Model-driven context-window rollover with durable notes and targeted history recovery | [README](packages/dsh-context-rollover/README.md) |
+| `@chlrc/dsh-context-index` | Budget PTC declarations and discover deferred tools on demand. Tested separately on 0.3.0-rc.3 | [README](packages/dsh-context-index/README.md) |
 | `@chlrc/dsh-client-continue` | Client-side continue controls | [README](packages/dsh-client-continue/README.md) |
 
 See each package's documentation for installation and configuration. A package being present in this source repository does not mean it has been published to npm. See [ATTRIBUTION.md](ATTRIBUTION.md) for rollover's upstream source, contribution history, and retained MIT notice.
 
 ## Compatibility baseline
 
-The exact public compatibility target is [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) tag `dsh-v0.2.0-rc.2`, commit `639ed015397290b3745d163aafe02ffee4aa3f84`. DSH APIs are pre-stable; passing against this revision does not promise compatibility with other versions. The host source checkout stays outside this repository and outside published package archives.
+The original packages’ exact public compatibility target is [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) tag `dsh-v0.2.0-rc.2`, commit `639ed015397290b3745d163aafe02ffee4aa3f84`. DSH APIs are pre-stable; passing against this revision does not promise compatibility with other versions. The host source checkout stays outside this repository and outside published package archives.
 
 Use Node.js 24, pnpm 11.7.0, and npm 11.5.1 or newer. The workspace installs shared TypeScript 6.0.3, Vitest 4.1.8, Node.js 24 types, esbuild 0.25+, and React 19 tooling. Package manifests own their runtime peer dependencies.
 
@@ -67,7 +68,7 @@ Repository automation is not npm authorization. Before automatic publishing work
 
 1. Confirm npm ownership or publishing rights for `@chlrc`. If a package does not exist yet, perform its first-publication bootstrap with an owner-authorized interactive npm login/2FA session using the archive inspected by `pnpm check`. Never put the credential in GitHub secrets or commit it.
 2. For **each** package, add a GitHub Actions Trusted Publisher in npm package settings: organization/user **`KiritoKing`**, repository **`dsh-plugins`**, workflow filename **`publish.yml`**, environment **`npm`**. Enable **Allow npm publish** (stage-only permission is insufficient for this workflow). Match all fields exactly.
-3. Configure the GitHub `npm` environment to allow the `main` branch plus tags matching `dsh-context-rollover-v*` and `dsh-client-continue-v*`, with no other deployment refs. Required reviewers can be added if owner approval is desired; they pause otherwise automatic publishing. Protect the default branch and release tags according to maintainer access needs.
+3. Configure the GitHub `npm` environment to allow the `main` branch plus tags matching `dsh-context-index-v*`, `dsh-context-rollover-v*` and `dsh-client-continue-v*`, with no other deployment refs. Required reviewers can be added if owner approval is desired; they pause otherwise automatic publishing. Protect the default branch and release tags according to maintainer access needs.
 4. Publish a fresh reviewed version through the workflow and verify its npm registry metadata and provenance. New npm Trusted Publisher configurations may expire unless their first successful publish happens within two days; follow the current npm settings. After OIDC works, restrict traditional token publishing access and revoke obsolete automation tokens as appropriate.
 
 npm Trusted Publishing requires a supported GitHub-hosted runner and npm CLI 11.5.1 or newer. This workflow uses `ubuntu-latest`, Node.js 24, npm 11.5.1, the `npm` environment and job-scoped `id-token: write`. No long-lived npm secret is configured. See [npm's Trusted Publishing documentation](https://docs.npmjs.com/trusted-publishers/) for current account setup and bootstrap requirements. These files do not themselves create npm packages, package authorization, or remote environment protection rules.
